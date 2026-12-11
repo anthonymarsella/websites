@@ -34,8 +34,8 @@ Placeholders appear on the site as yellow `[bracketed]` tags. Search the code fo
 
 - Product specs: throughput, dose accuracy, power, weight, warranty, support hours, formulary list link
 - Investors: market size, revenue per installation, financials and raise, patents
-- Company: year of the Vitae acquisition, and team bios (all except Daniel DeCiccio)
+- Company: year of the Vitae acquisition, and a bio for Anthony Marsella
 - Safety: quality system and validation details
 - Press: the exact New York Post article URL (it currently links to a NY Post search)
 - Map: real installation locations (the current dots are illustrative and labelled as such)
-- Headshots: higher-resolution photos of Anthony Marsella and Richard Nicholson, and a new photo of Thomas DePetrillo
+- Headshots: a higher-resolution photo of Anthony Marsella, and a sharper photo of Tom DePetrillo for the memorial

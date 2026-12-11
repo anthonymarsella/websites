@@ -5,14 +5,12 @@ const ph = (t) => `<span class="ph">[${t}]</span>`;
 
 /* ---------------- shared data ---------------- */
 export const TEAM = [
-  { name: 'Anthony Marsella', role: 'Founder & CEO', img: 'anthony-marsella', lead: true },
-  { name: 'Daniel DeCiccio', role: 'Co-Founder & CTO', img: 'daniel-deciccio', lead: true, bio: 'Biomedical engineer (Brown University). Began developing the AutoCompounder in 2014.' },
-  { name: 'Stuart Jamieson', role: 'CFO', img: 'stuart-jamieson', lead: true },
-  { name: 'Thomas DePetrillo', role: 'Partner & Board Chairman', img: 'thomas-depetrillo', lead: true, board: true },
-  { name: 'Richard Nicholson, Esq.', role: 'General Counsel', img: 'richard-nicholson' },
-  { name: 'James Hussey, RPh', role: 'Board Advisor', img: 'james-hussey', board: true },
-  { name: 'John Harwood, Esq.', role: 'Board Advisor', img: 'john-harwood', board: true },
+  { name: 'Anthony Marsella', role: 'Founder & CEO', img: 'anthony-marsella' },
+  { name: 'Daniel DeCiccio', role: 'Co-Founder & CTO', img: 'daniel-deciccio', bio: 'Biomedical engineer (Brown University). Began developing the AutoCompounder in 2014.' },
 ];
+
+// In memoriam: our mentor and partner, former Board Chairman.
+export const MEMORIAM = { name: 'Thomas DePetrillo', role: 'Partner & former Board Chairman', img: 'thomas-depetrillo' };
 
 export const PRESS = [
   { outlet: 'Bloomberg', cls: 'bloomberg', date: 'December 2017', iso: '2017-12-14', title: 'This Toaster-Size 3D Printer Can Make Drugs', url: 'https://www.bloomberg.com/news/articles/2017-12-14/this-toaster-size-3d-printer-can-make-drugs', img: 'autocompounder-720', summary: 'Bloomberg profiled the AutoCompounder: a compact, benchtop system built to let neighborhood compounding pharmacies make pills and gummies on site.' },
@@ -38,6 +36,11 @@ const stats = (light = false) => `<div class="stats${light ? ' stats--light' : '
 const person = (p, bio = false) => `<article class="person">
   <div class="person__img"><img src="/assets/img/team/${p.img}.webp" width="800" height="800" alt="Portrait of ${p.name}" loading="lazy" decoding="async"></div>
   <div><h3>${p.name}</h3><p class="person__role">${p.role}</p>${bio ? `<p class="person__bio">${p.bio || ph(`Bio for ${p.name.split(',')[0]} from BetteRx`)}</p>` : ''}</div>
+</article>`;
+
+const memorialCard = (m = MEMORIAM) => `<article class="person person--memoriam">
+  <div class="person__img"><img src="/assets/img/team/${m.img}.webp" width="800" height="800" alt="Portrait of ${m.name}" loading="lazy" decoding="async"></div>
+  <div><p class="memoriam__k">In memoriam</p><h3>Tom DePetrillo</h3><p class="person__role">${m.role}</p><p class="person__bio">Our mentor and partner. Rest in peace.</p></div>
 </article>`;
 
 const pressRow = () => `<div class="press-row">${PRESS.map((p) => `<a class="outlet outlet--${p.cls}" href="${p.url}" rel="noopener" aria-label="${p.outlet}: ${p.title} (opens external site)">${p.outlet}</a>`).join('')}</div>`;
@@ -248,8 +251,8 @@ pages['/'] = {
 
 <section class="sec" aria-labelledby="team-t">
   <div class="wrap">
-    <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;max-width:none;gap:20px"><div style="display:grid;gap:20px;max-width:640px"><p class="eyebrow">Leadership</p><h2 id="team-t" class="h2">The team building the AutoCompounder.</h2></div><a class="link" href="/company#team">Meet the full team ${icon.arrow}</a></div>
-    <div class="team team--4">${TEAM.filter((t) => t.lead).map((p) => person(p)).join('')}</div>
+    <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;max-width:none;gap:20px"><div style="display:grid;gap:20px;max-width:640px"><p class="eyebrow">Leadership</p><h2 id="team-t" class="h2">The team building the AutoCompounder.</h2></div><a class="link" href="/company#team">Meet the team ${icon.arrow}</a></div>
+    <div class="team team--3">${TEAM.map((p) => person(p)).join('')}${memorialCard()}</div>
   </div>
 </section>
 
@@ -385,9 +388,17 @@ pages['/company'] = {
 
 <section class="sec sec--mist" id="team" aria-labelledby="t-t"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Team</p><h2 id="t-t" class="h2">The people behind the AutoCompounder.</h2></div>
-  <div class="team team--4">${TEAM.filter((t) => !t.board).map((p) => person(p, true)).join('')}</div>
-  <div class="sec-head" style="margin-top:clamp(64px,8vw,104px)"><p class="eyebrow">Board &amp; advisors</p><h2 class="h3">Guidance from pharmacy, law and business.</h2></div>
-  <div class="team">${TEAM.filter((t) => t.board).map((p) => person(p, true)).join('')}</div>
+  <div class="team team--3">${TEAM.map((p) => person(p, true)).join('')}</div>
+  <aside class="memoriam rv" aria-labelledby="mem-t">
+    <div class="memoriam__img"><img src="/assets/img/team/${MEMORIAM.img}.webp" width="800" height="800" alt="Portrait of Thomas DePetrillo" loading="lazy" decoding="async"></div>
+    <div class="memoriam__body">
+      <p class="memoriam__k">In memoriam</p>
+      <h2 id="mem-t" class="h2">Thomas DePetrillo</h2>
+      <p class="memoriam__role">Partner &amp; former Board Chairman</p>
+      <p class="lead">Tom was our mentor and our partner. He believed in BetteRx early, guided us as Chairman, and gave us his time, his judgment and his friendship. His influence is in everything we build.</p>
+      <p class="memoriam__rip">Rest in peace, Tom.</p>
+    </div>
+  </aside>
 </div></section>
 
 <section class="sec" aria-labelledby="loc-t"><div class="wrap split">
@@ -435,8 +446,8 @@ pages['/investors'] = {
 </div></section>
 
 <section class="sec sec--mist" aria-labelledby="it2-t"><div class="wrap">
-  <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;max-width:none;gap:20px"><div style="display:grid;gap:20px"><p class="eyebrow">Team</p><h2 id="it2-t" class="h2">Leadership.</h2></div><a class="link" href="/company#team">Full team and board ${icon.arrow}</a></div>
-  <div class="team team--4">${TEAM.filter((t) => t.lead).map((p) => person(p)).join('')}</div>
+  <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;max-width:none;gap:20px"><div style="display:grid;gap:20px"><p class="eyebrow">Team</p><h2 id="it2-t" class="h2">Leadership.</h2></div><a class="link" href="/company#team">Our team ${icon.arrow}</a></div>
+  <div class="team team--3">${TEAM.map((p) => person(p)).join('')}${memorialCard()}</div>
 </div></section>
 
 <section class="sec" id="deck" aria-labelledby="deck-t"><div class="wrap contact">
