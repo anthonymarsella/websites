@@ -286,6 +286,8 @@ figcaption.cap{margin-top:12px;font-size:13px;color:var(--s-500)}
 /* video */
 .videos{display:grid;gap:clamp(20px,3vw,32px)}
 @media(min-width:900px){.videos{grid-template-columns:1fr 1fr}}
+.videos--single{max-width:960px;margin-inline:auto}
+@media(min-width:900px){.videos--single{grid-template-columns:1fr}}
 .lite{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--ink);box-shadow:var(--shadow-lg)}
 .lite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .lite:hover img{transform:scale(1.03)}

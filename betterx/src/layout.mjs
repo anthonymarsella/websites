@@ -14,7 +14,7 @@ export const SITE = {
   // Form endpoint. Set FORM_ENDPOINT at build time, e.g. https://formspree.io/f/abcd1234,
   // or "netlify" to use Netlify Forms. Until configured, submissions open a pre-filled email.
   formEndpoint: process.env.FORM_ENDPOINT || 'https://formspree.io/f/YOUR_FORM_ID',
-  videos: ['Yke7-oC5BE0', 'FIeu-aR7NOM'],
+  videos: ['FIeu-aR7NOM'],
 };
 export const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('250B Centerville Rd, Warwick, RI 02886');
 

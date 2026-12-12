@@ -21,14 +21,14 @@ h1{font-family:"Inter Tight";color:#fff;font-size:82px;line-height:.98;letter-sp
 </style></head><body><div class="dots"></div><img class="m" src="${A('assets/img/autocompounder-1200.webp')}">
 <div class="copy"><img class="logo" src="${A('assets/img/brand/betterx-outline-white.svg')}"><div><p class="e">The AutoCompounder</p><h1>Every dose,<br>exactly right.</h1></div><p class="s">Precision manufacturing for personalized medicine.</p></div></body></html>`;
 
-const poster = (bg, n, title) => `<html><head><style>${fonts}*{margin:0}body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:Inter;background:#0A1024}
+const poster = (bg, kicker, title) => `<html><head><style>${fonts}*{margin:0}body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:Inter;background:#0A1024}
 .bg{position:absolute;inset:0;background:url(${A('assets/img/' + bg)}) center/cover}
 .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,36,.92) 0%,rgba(10,16,36,.7) 38%,rgba(10,16,36,.05) 75%),linear-gradient(0deg,rgba(10,16,36,.6),transparent 40%)}
 .c{position:absolute;left:96px;bottom:96px;display:flex;flex-direction:column;gap:22px}
 .logo{height:40px;width:auto;align-self:flex-start;margin-bottom:12px}
 .k{color:#7DD3C8;font-weight:600;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
 h1{font-family:"Inter Tight";color:#fff;font-size:88px;line-height:1;letter-spacing:-.04em;font-weight:600;max-width:900px}
-</style></head><body><div class="bg"></div><div class="sh"></div><div class="c"><img class="logo" src="${A('assets/img/brand/betterx-logo-white.svg')}"><p class="k">Product film · 0${n}</p><h1>${title}</h1></div></body></html>`;
+</style></head><body><div class="bg"></div><div class="sh"></div><div class="c"><img class="logo" src="${A('assets/img/brand/betterx-logo-white.svg')}"><p class="k">${kicker}</p><h1>${title}</h1></div></body></html>`;
 
 (async () => {
   const b = await chromium.launch();
@@ -39,10 +39,9 @@ h1{font-family:"Inter Tight";color:#fff;font-size:88px;line-height:1;letter-spac
     await p.screenshot({ path: out, type: type || 'png' }); await p.close(); fs.unlinkSync(tmp);
   };
   await shot(og, 1200, 630, path.join(SITE, 'og-image.png'));
-  await shot(poster('lab-preparation-2400.webp', 1, 'The AutoCompounder'), 1600, 900, path.join(os.tmpdir(), 'video-1.png'));
-  await shot(poster('lab-progesterone-2400.webp', 2, 'Making doses on site'), 1600, 900, path.join(os.tmpdir(), 'video-2.png'));
+  await shot(poster('lab-preparation-2400.webp', 'Product film', 'System demonstration'), 1600, 900, path.join(os.tmpdir(), 'video.png'));
   await b.close();
   // WebP posters via ImageMagick
-  for (const n of [1, 2]) execFileSync('convert', [path.join(os.tmpdir(), `video-${n}.png`), '-quality', '84', path.join(SITE, `assets/img/video-${n}.webp`)]);
-  console.log('Rendered og-image.png and video posters');
+  execFileSync('convert', [path.join(os.tmpdir(), 'video.png'), '-quality', '84', path.join(SITE, 'assets/img/video.webp')]);
+  console.log('Rendered og-image.png and video poster');
 })();

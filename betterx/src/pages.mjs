@@ -62,9 +62,9 @@ const ctaBlock = ({ title = 'Bring precision compounding to your pharmacy.', tex
   </div>
 </div></section>`;
 
-const videoCard = (id, n, title, sub) => `<div class="rv${n === 2 ? ' rv-d1' : ''}">
+const videoCard = (id, title, sub) => `<div class="rv">
   <button class="lite" type="button" data-yt="${id}" aria-label="Play video: ${title}">
-    <img src="/assets/img/video-${n}.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+    <img src="/assets/img/video.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
     <span class="lite__play">${icon.play}</span>
   </button>
   <div class="video-meta"><h3>${title}</h3><span class="small muted">${sub}</span></div>
@@ -245,7 +245,7 @@ pages['/'] = {
 <section class="sec sec--mist" aria-labelledby="video-t">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">See it run</p><h2 id="video-t" class="h2">Watch the AutoCompounder.</h2></div>
-    <div class="videos">${videoCard(SITE.videos[0], 1, 'The AutoCompounder', 'Product film · 01')}${videoCard(SITE.videos[1], 2, 'Making doses on site', 'Product film · 02')}</div>
+    <div class="videos videos--single">${videoCard(SITE.videos[0], 'System demonstration', 'The AutoCompounder at work')}</div>
   </div>
 </section>
 
@@ -484,7 +484,7 @@ pages['/learn'] = {
   <div class="embed"><iframe src="https://scribehow.com/embed/AutoCompounder_Guide__A0fPTKbZTq--J2VFA9jZCg" title="AutoCompounder guide (Scribe)" loading="lazy" allowfullscreen></iframe></div>
   <p class="cap small muted" style="margin-top:14px">Guide not loading? <a href="https://scribehow.com/embed/AutoCompounder_Guide__A0fPTKbZTq--J2VFA9jZCg" rel="noopener" style="color:var(--blue)">Open it in a new tab</a>.</p>
 </div></section>
-<section class="sec sec--mist" aria-labelledby="lv-t"><div class="wrap"><div class="sec-head"><p class="eyebrow">Videos</p><h2 id="lv-t" class="h2">Watch it run.</h2></div><div class="videos">${videoCard(SITE.videos[0], 1, 'The AutoCompounder', 'Product film · 01')}${videoCard(SITE.videos[1], 2, 'Making doses on site', 'Product film · 02')}</div></div></section>
+<section class="sec sec--mist" aria-labelledby="lv-t"><div class="wrap"><div class="sec-head"><p class="eyebrow">Videos</p><h2 id="lv-t" class="h2">Watch it run.</h2></div><div class="videos videos--single">${videoCard(SITE.videos[0], 'System demonstration', 'The AutoCompounder at work')}</div></div></section>
 `,
 };
 
