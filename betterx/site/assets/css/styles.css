@@ -99,7 +99,7 @@ ul{margin:0;padding:0}
 .hdr.is-stuck,.hdr--solid{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-color:rgba(15,23,42,.08)}
 .hdr__in{display:flex;align-items:center;gap:24px;height:72px}
 .hdr__logo{display:flex;align-items:center;min-height:44px;flex:none}
-.hdr__logo img{height:30px;width:auto}
+.hdr__logo img{height:42px;width:auto}
 .nav{display:none;margin-left:auto;gap:2px;align-items:center}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:15px;font-weight:500;color:var(--s-600);text-decoration:none;transition:color .2s,background .2s}
 .nav a:hover{color:var(--ink);background:rgba(15,23,42,.04)}
@@ -449,7 +449,7 @@ fieldset.field{border:0;padding:0;margin:0}
 .ftr::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:90%;background:radial-gradient(40% 50% at 15% 80%,rgba(37,99,235,.28),transparent 70%),radial-gradient(35% 45% at 90% 100%,rgba(37,99,235,.18),transparent 70%);z-index:-1}
 .ftr__grid{display:grid;gap:40px}
 @media(min-width:900px){.ftr__grid{grid-template-columns:1.4fr repeat(4,1fr)}}
-.ftr__brand img{height:34px;width:auto}
+.ftr__brand img{height:44px;width:auto}
 .ftr__brand p{margin-top:18px;max-width:34ch;font-size:15px}
 .ftr h2{font-family:var(--body);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff;font-weight:600;margin-bottom:14px}
 .ftr ul{list-style:none;display:grid;gap:2px}

@@ -84,7 +84,7 @@ ${ld}
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr${solidHeader ? ' hdr--solid' : ''}">
   <div class="wrap hdr__in">
-    <a class="hdr__logo" href="/" aria-label="BetteRx home"><img src="/assets/img/brand/betterx-logo.svg" alt="BetteRx" width="96" height="30"></a>
+    <a class="hdr__logo" href="/" aria-label="BetteRx home"><img src="/assets/img/brand/betterx-outline.svg" alt="BetteRx" width="117" height="42"></a>
     <nav class="nav" aria-label="Primary">${NAV.map(([t, h]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</nav>
     <a class="btn btn--primary btn--sm hdr__cta" href="/contact?interest=Demo">Book a demo</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span></button>
@@ -106,7 +106,7 @@ ${body}
   <div class="wrap">
     <div class="ftr__grid">
       <div class="ftr__brand">
-        <img src="/assets/img/brand/betterx-logo-white.svg" alt="BetteRx" width="110" height="34" loading="lazy">
+        <img src="/assets/img/brand/betterx-outline-white.svg" alt="BetteRx" width="122" height="44" loading="lazy">
         <p>Making personalized medication safer, more effective, and as scalable and accessible as generic drugs.</p>
         <div class="ftr__contact">
           <a href="mailto:${SITE.email}">${SITE.email}</a>
