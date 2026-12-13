@@ -1,9 +1,11 @@
-import { icon, stepArt, usMap } from './svg.mjs';
+import { icon, stepArt, usMap, madeForOne, nextGen } from './svg.mjs';
 import { SITE, mapsUrl } from './layout.mjs';
 
 const ph = (t) => `<span class="ph">[${t}]</span>`;
 
 /* ---------------- shared data ---------------- */
+export const MISSION = 'To advance personalized medicine, and make compounded medication safer and more accessible, through technology.';
+
 export const TEAM = [
   { name: 'Anthony Marsella', role: 'Founder & CEO', img: 'anthony-marsella' },
   { name: 'Daniel DeCiccio', role: 'Co-Founder & CTO', img: 'daniel-deciccio', bio: 'Biomedical engineer (Brown University). Began developing the AutoCompounder in 2014.' },
@@ -13,19 +15,16 @@ export const TEAM = [
 export const MEMORIAM = { name: 'Thomas DePetrillo', role: 'Partner & former Board Chairman', img: 'thomas-depetrillo' };
 
 export const PRESS = [
-  { outlet: 'Bloomberg', cls: 'bloomberg', date: 'December 2017', iso: '2017-12-14', title: 'This Toaster-Size 3D Printer Can Make Drugs', url: 'https://www.bloomberg.com/news/articles/2017-12-14/this-toaster-size-3d-printer-can-make-drugs', img: 'autocompounder-720', summary: 'Bloomberg profiled the AutoCompounder: a compact, benchtop system built to let neighborhood compounding pharmacies make pills and gummies on site.' },
-  { outlet: 'The New York Times', cls: 'nyt', date: 'February 2023', iso: '2023-02-20', title: 'A Fraught New Frontier in Telehealth: Ketamine', url: 'https://www.nytimes.com/2023/02/20/us/ketamine-telemedicine.html', img: 'lab-preparation-720', summary: 'The Times’ reporting on telehealth and compounded medication cited Vitae Industries, the company whose technology BetteRx now carries forward.' },
+  { outlet: 'Bloomberg', cls: 'bloomberg', date: 'December 2017', iso: '2017-12-14', title: 'This Toaster-Size 3D Printer Can Make Drugs', url: 'https://www.bloomberg.com/news/articles/2017-12-14/this-toaster-size-3d-printer-can-make-drugs', img: 'vitae-autocompounder-480', summary: 'Bloomberg profiled the original Vitae AutoCompounder: a compact, benchtop system built to let neighborhood compounding pharmacies make pills and gummies on site.' },
+  { outlet: 'The New York Times', cls: 'nyt', date: 'February 2023', iso: '2023-02-20', title: 'A Fraught New Frontier in Telehealth: Ketamine', url: 'https://www.nytimes.com/2023/02/20/us/ketamine-telemedicine.html', summary: 'The Times’ reporting on telehealth and compounded medication cited Vitae Industries, the company whose technology BetteRx now carries forward.' },
   // TODO(BetteRx): replace with the exact New York Post article URL.
-  { outlet: 'New York Post', cls: 'nypost', date: 'April 2020', iso: '2020-04-01', title: '3D printing firm focuses on ventilator parts in coronavirus fight', url: 'https://nypost.com/?s=Vitae+Industries', img: 'autocompounder-side-900', summary: 'During COVID-19, Vitae Industries turned its 3D printing capability to ventilator connectors for hospitals.' },
+  { outlet: 'New York Post', cls: 'nypost', date: 'April 2020', iso: '2020-04-01', title: '3D printing firm focuses on ventilator parts in coronavirus fight', url: 'https://nypost.com/?s=Vitae+Industries', summary: 'During COVID-19, Vitae Industries turned its 3D printing capability to ventilator connectors for hospitals.' },
 ];
 
-const outletMark = (p, extra = '') => `<span class="outlet outlet--${p.cls} ${extra}">${p.outlet === 'The New York Times' ? 'The New York Times' : p.outlet === 'New York Post' ? 'New York Post' : 'Bloomberg'}</span>`;
+const outletMark = (p, extra = '') => `<span class="outlet outlet--${p.cls} ${extra}">${p.outlet}</span>`;
 
-const img = (name, alt, { w, h, sizes = '100vw', eager = false, cls = '', widths = [720, 1200, 2400] } = {}) =>
-  `<img class="${cls}" src="/assets/img/${name}-${widths[1] || widths[0]}.webp" srcset="${widths.map((x) => `/assets/img/${name}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
-
-const productImg = (opts = {}) => img('autocompounder', 'The BetteRx AutoCompounder: a compact white benchtop compounding system with a gantry print head and side cartridge bay', { w: 2400, h: 1654, ...opts });
-const sideImg = (opts = {}) => `<img src="/assets/img/autocompounder-side-900.webp" srcset="/assets/img/autocompounder-side-900.webp 900w, /assets/img/autocompounder-side-1600.webp 1600w" sizes="${opts.sizes || '(min-width:1024px) 50vw, 100vw'}" width="1600" height="2133" alt="Side view of the AutoCompounder showing the cartridge bay, BetteRx badge and dose tray" loading="lazy" decoding="async">`;
+// The original Vitae AutoCompounder (only source photo is 474×315; flagged for a higher-res replacement).
+const vitaeImg = (sizes = '(min-width:1024px) 600px, 100vw') => `<img src="/assets/img/vitae-autocompounder-960.webp" srcset="/assets/img/vitae-autocompounder-480.webp 474w, /assets/img/vitae-autocompounder-960.webp 948w" sizes="${sizes}" width="948" height="630" alt="The original Vitae Industries AutoCompounder: a white print head marked Vitae dispensing doses into green trays" loading="lazy" decoding="async">`;
 
 const stats = (light = false) => `<div class="stats${light ? ' stats--light' : ''}">
   <div class="stat" data-count="300"><div class="stat__value"><span class="n">300</span><em>+</em></div><div class="stat__label">compound formulary APIs</div></div>
@@ -46,17 +45,24 @@ const memorialCard = (m = MEMORIAM) => `<article class="person person--memoriam"
 const pressRow = () => `<div class="press-row">${PRESS.map((p) => `<a class="outlet outlet--${p.cls}" href="${p.url}" rel="noopener" aria-label="${p.outlet}: ${p.title} (opens external site)">${p.outlet}</a>`).join('')}</div>`;
 
 const pressCards = () => `<div class="pcards">${PRESS.map((p, k) => `<a class="pcard rv rv-d${k + 1}" href="${p.url}" rel="noopener">
-  <div class="pcard__top"><img src="/assets/img/${p.img}.webp" alt="" width="720" height="405" loading="lazy" decoding="async">${outletMark(p, 'pcard__mark')}</div>
+  <div class="pcard__top">${p.img ? `<img src="/assets/img/${p.img}.webp" alt="" width="474" height="315" loading="lazy" decoding="async">` : ''}${outletMark(p, 'pcard__mark')}</div>
   <div class="pcard__body"><p class="pcard__meta"><time datetime="${p.iso}">${p.date}</time> · ${p.outlet}</p><h3>${p.title}</h3><p>${p.summary}</p><span class="link">Read the article ${icon.external}</span></div>
 </a>`).join('')}</div>`;
 
-const ctaBlock = ({ title = 'Bring precision compounding to your pharmacy.', text = 'See the AutoCompounder run a real formula. We’ll walk you through the workflow, the formulary and onboarding.' } = {}) => `<section class="sec" aria-labelledby="cta-t"><div class="wrap">
+const ctaBlock = ({
+  eyebrow = 'Build it with us',
+  title = 'Help us build the future of personalized medicine.',
+  text = 'Whether you run a compounding pharmacy, invest in health technology, or simply believe medicine should fit the person, we’d like to hear from you.',
+  primary = ['Get in touch', '/contact'],
+  secondary = ['Book a pharmacy demo', '/contact?interest=Demo'],
+  link = ['Investor inquiries', '/investors'],
+} = {}) => `<section class="sec" aria-labelledby="cta-t"><div class="wrap">
   <div class="cta dark rv">
     <div class="cta__grid">
-      <div style="display:grid;gap:18px"><p class="eyebrow">Book a demo</p><h2 id="cta-t" class="h2">${title}</h2><p class="lead">${text}</p></div>
+      <div style="display:grid;gap:18px"><p class="eyebrow">${eyebrow}</p><h2 id="cta-t" class="h2">${title}</h2><p class="lead">${text}</p></div>
       <div style="display:grid;gap:18px;justify-items:start">
-        <div class="cta__actions"><a class="btn btn--primary btn--lg" href="/contact?interest=Demo">Book a demo ${icon.arrow}</a><a class="btn btn--glass btn--lg" href="tel:${SITE.tel}">${SITE.phone}</a></div>
-        <a class="link" href="/investors">Investor inquiries ${icon.arrow}</a>
+        <div class="cta__actions"><a class="btn btn--primary btn--lg" href="${primary[1]}"${primary[1].startsWith('http') ? ' rel="noopener"' : ''}>${primary[0]} ${icon.arrow}</a>${secondary ? `<a class="btn btn--glass btn--lg" href="${secondary[1]}"${secondary[1].startsWith('http') ? ' rel="noopener"' : ''}>${secondary[0]}</a>` : ''}</div>
+        ${link ? `<a class="link" href="${link[1]}">${link[0]} ${icon.arrow}</a>` : ''}
       </div>
     </div>
   </div>
@@ -70,6 +76,8 @@ const videoCard = (id, title, sub) => `<div class="rv">
   <div class="video-meta"><h3>${title}</h3><span class="small muted">${sub}</span></div>
 </div>`;
 
+const INTERESTS = [['Demo', 'Pharmacy demo'], ['Beta program', 'Beta program'], ['Investing', 'Investing'], ['Press', 'Press'], ['Other', 'Something else']];
+
 const form = ({ id, subject, interest = true, investor = false, submit = 'Send message', successTitle = 'Thank you. We’ll be in touch.', successText = 'A member of the BetteRx team will reply within one business day.' }) => `<form class="form" id="${id}" name="${id}" method="POST" action="${SITE.formEndpoint === 'netlify' ? '/' : SITE.formEndpoint}" data-endpoint="${SITE.formEndpoint}" data-netlify="true" netlify-honeypot="_gotcha">
   <input type="hidden" name="form-name" value="${id}"><input type="hidden" name="_subject" value="${subject}">
   <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
@@ -77,19 +85,19 @@ const form = ({ id, subject, interest = true, investor = false, submit = 'Send m
     <div class="field"><label for="${id}-name">Name <span class="req" aria-hidden="true">*</span></label><input class="input" id="${id}-name" name="name" autocomplete="name" required></div>
     ${investor
       ? `<div class="field"><label for="${id}-firm">Firm <span class="req" aria-hidden="true">*</span></label><input class="input" id="${id}-firm" name="firm" autocomplete="organization" required></div>`
-      : `<div class="field"><label for="${id}-pharmacy">Pharmacy name</label><input class="input" id="${id}-pharmacy" name="pharmacy" autocomplete="organization"></div>`}
+      : `<div class="field"><label for="${id}-org">Pharmacy or organization</label><input class="input" id="${id}-org" name="organization" autocomplete="organization"></div>`}
   </div>
   <div class="form__row form__row--2">
-    <div class="field"><label for="${id}-role">Role</label>${investor
+    <div class="field"><label for="${id}-role">I am a…</label>${investor
       ? `<select class="input" id="${id}-role" name="role"><option value="">Select…</option><option>Venture capital</option><option>Strategic / corporate</option><option>Health system</option><option>Angel / family office</option><option>Other</option></select>`
-      : `<select class="input" id="${id}-role" name="role"><option value="">Select…</option><option>Pharmacy owner</option><option>Pharmacist-in-charge</option><option>Compounding pharmacist</option><option>Pharmacy technician</option><option>Veterinary pharmacy</option><option>Other</option></select>`}</div>
+      : `<select class="input" id="${id}-role" name="role"><option value="">Select…</option><option>Pharmacy owner</option><option>Pharmacist</option><option>Pharmacy technician</option><option>Veterinary pharmacy</option><option>Prescriber</option><option>Patient</option><option>Investor</option><option>Journalist</option><option>Other</option></select>`}</div>
     ${investor ? `<div class="field"><label for="${id}-phone">Phone</label><input class="input" id="${id}-phone" name="phone" type="tel" autocomplete="tel"></div>` : `<div class="field"><label for="${id}-state">State</label><input class="input" id="${id}-state" name="state" autocomplete="address-level1"></div>`}
   </div>
   <div class="form__row ${investor ? '' : 'form__row--2'}">
     <div class="field"><label for="${id}-email">Email <span class="req" aria-hidden="true">*</span></label><input class="input" id="${id}-email" name="email" type="email" autocomplete="email" required></div>
     ${investor ? '' : `<div class="field"><label for="${id}-phone">Phone</label><input class="input" id="${id}-phone" name="phone" type="tel" autocomplete="tel"></div>`}
   </div>
-  ${interest ? `<fieldset class="field"><legend>I’m interested in</legend><div class="choices">${['Demo', 'Beta program', 'Investing', 'Other'].map((v, k) => `<label class="choice"><input type="radio" name="interest" value="${v}"${k === 0 ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>` : '<input type="hidden" name="interest" value="Investing">'}
+  ${interest ? `<fieldset class="field"><legend>I’m interested in</legend><div class="choices">${INTERESTS.map(([v, l], k) => `<label class="choice"><input type="radio" name="interest" value="${v}"${k === 0 ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>` : '<input type="hidden" name="interest" value="Investing">'}
   <div class="field"><label for="${id}-msg">Message</label><textarea class="input" id="${id}-msg" name="message" rows="4"></textarea></div>
   <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><p class="form__note">By submitting, you agree to our <a href="/privacy-policy">privacy policy</a>.</p><button class="btn btn--primary btn--lg" type="submit">${submit}</button></div>
   <p class="form__error" role="alert">Something went wrong. Please email <a href="mailto:${SITE.email}">${SITE.email}</a> or call ${SITE.phone}.</p>
@@ -110,7 +118,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 /* ---------------- shared blocks ---------------- */
 const STEPS = [
   ['prepare', 'Prepare the compound', 'Mix the API with dosage-form-specific inactive ingredients using BetteRx’s vetted formulas.'],
-  ['fill', 'Fill and insert the cartridge', 'Fill a BetteRx cartridge with the compound and clip it into the AutoCompounder.'],
+  ['fill', 'Fill and load the cartridge', 'Fill a BetteRx cartridge with the compound and load it into the AutoCompounder.'],
   ['print', 'Make dosages', 'Enter the drug, strength(s) and quantity. Press start and walk away.'],
 ];
 const stepper = () => `<div class="stepper" data-stepper>
@@ -118,29 +126,38 @@ const stepper = () => `<div class="stepper" data-stepper>
     ${STEPS.map(([k, t, d], i) => `<button class="step" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="step__n">0${i + 1}</span><h3>${t}</h3><p>${d}</p><span class="step__bar" aria-hidden="true"></span></button>`).join('')}
   </div>
   <div class="stage">
-    ${STEPS.map(([k, t], i) => `<div class="stage__panel${i === 0 ? ' is-active' : ''}" role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}" aria-hidden="${i !== 0}">${stepArt[k]('a' + k)}</div>`).join('')}
+    ${STEPS.map(([k], i) => `<div class="stage__panel${i === 0 ? ' is-active' : ''}" role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}" aria-hidden="${i !== 0}">${stepArt[k]('a' + k)}</div>`).join('')}
     <p class="stage__cap">Illustration · AutoCompounder workflow</p>
   </div>
 </div>`;
 
-const SPOT = [
-  ['Footprint', 'Compact, benchtop.', 'About 2 ft × 2 ft × 2 ft. It fits on an existing compounding bench, with no dedicated room.', 24, 53],
-  ['Consumables', 'Clip-in cartridge system.', 'Compound is loaded into a BetteRx cartridge that clips into the side bay. Clean handoff, consistent loading.', 65, 63],
-  ['Flexibility', 'Multiple strengths, one formula.', 'Prepare a formula once and print several API strengths from it, instead of mixing a new batch for each strength.', 42, 45],
-  ['Output', 'Ready-to-dispense dosage forms.', 'Pills and gummies come off the tray finished. No scraping, no polishing.', 46, 66],
-  ['Veterinary', 'Small, precise doses for animals.', 'Prints smaller dosage forms for veterinary compounding, across a range of API strengths.', 37, 74],
-  ['Onboarding', 'Minimal training.', 'User-friendly by design. Onboarding support is included, so your staff are productive quickly.', 53, 47],
-];
-const spotlight = () => `<div class="spot" data-spot>
-  <div class="spot__media"><div class="spot__frame">${productImg({ sizes: '(min-width:1024px) 55vw, 100vw' })}${SPOT.map(([, , , x, y]) => `<span class="hotspot" style="left:${x}%;top:${y}%" aria-hidden="true"></span>`).join('')}</div></div>
-  <ol class="callouts">${SPOT.map(([k, t, d]) => `<li class="callout"><p class="callout__k">${k}</p><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-</div>`;
-
 const platformCards = (dark = false) => `<div class="platform"><div class="platform__loop" aria-hidden="true"></div><div class="grid grid--3">
   <article class="card card--lift${dark ? ' card--dark' : ''} rv"><div class="card__icon">${icon.hardware}</div><p class="card__k">Hardware</p><h3 class="h3">The AutoCompounder</h3><p>A benchtop compounding system placed in the pharmacy. One machine, multiple dosage forms.</p><ul><li>Pills and gummies on site, on demand</li><li>Multiple strengths from a single formula</li><li>Installed with onboarding support</li></ul></article>
-  <article class="card card--lift${dark ? ' card--dark' : ''} rv rv-d1"><div class="card__icon">${icon.flask}</div><p class="card__k">Consumables</p><h3 class="h3">Cartridges + vetted formulary</h3><p>Every run uses BetteRx cartridges and formulas, so usage scales with doses made.</p><ul><li>300+ compound formulary APIs</li><li>Dosage-form-specific inactive ingredients</li><li>Clip-in BetteRx cartridges</li></ul></article>
+  <article class="card card--lift${dark ? ' card--dark' : ''} rv rv-d1"><div class="card__icon">${icon.flask}</div><p class="card__k">Consumables</p><h3 class="h3">Cartridges + vetted formulary</h3><p>Every run uses BetteRx cartridges and formulas, so usage scales with doses made.</p><ul><li>300+ compound formulary APIs</li><li>Dosage-form-specific inactive ingredients</li><li>BetteRx cartridges</li></ul></article>
   <article class="card card--lift${dark ? ' card--dark' : ''} rv rv-d2"><div class="card__icon">${icon.cloud}</div><p class="card__k">Software &amp; data</p><h3 class="h3">BetteRx Cloud</h3><p>Preparations, batches, cartridges and inventory managed in one place, with a record of every run.</p><ul><li>Guided preparation by drug, strength and quantity</li><li>Batch and cartridge tracking</li><li>Records that support traceability</li></ul></article>
 </div></div>`;
+
+/* mission + beliefs */
+const BELIEFS = [
+  ['Medicine should fit the person.', 'Bodies differ. Doses, forms and ingredients should be able to differ too. Personalized medicine treats the patient in front of you, not the average.'],
+  ['Personal must never mean inconsistent.', 'A dose made for one patient deserves the same precision and documentation as one made for millions. That’s what technology is for.'],
+  ['Tailored shouldn’t mean scarce.', 'Personalized medication shouldn’t depend on finding the right pharmacist with a free afternoon. Repeatable processes make it available to more people.'],
+  ['Pharmacists stay at the center.', 'We build tools for pharmacists, not around them. The pharmacist owns the formula and the judgment. The machine does the precise, repetitive work.'],
+];
+const beliefs = () => `<ol class="beliefs">${BELIEFS.map(([t, d], k) => `<li class="belief rv rv-d${k % 4}"><span class="belief__n">0${k + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
+
+/* where we come from → where we're going */
+const journey = (hid = 'jr-t', { h = 'h2' } = {}) => `<div class="journey">
+  <article class="jcard jcard--from rv">
+    <figure class="jcard__media">${vitaeImg()}</figure>
+    <div class="jcard__body"><p class="jcard__k"><span>Where we come from</span><span>2014 →</span></p><h3 class="h3">Vitae Industries proved it could be done.</h3><p>Beginning in 2014, Vitae built the AutoCompounder: a benchtop machine that makes personalized doses on site, in the pharmacy. It drew national press, reached pharmacies across the country and has dispensed more than 500,000 doses.</p></div>
+  </article>
+  <div class="journey__arrow" aria-hidden="true">${icon.arrow}</div>
+  <article class="jcard jcard--to dark rv rv-d1">
+    <div class="jcard__media ng">${nextGen('ng-' + hid)}</div>
+    <div class="jcard__body"><p class="jcard__k"><span>Where we’re going</span><span class="badge badge--dark"><i></i>Under construction</span></p><h3 class="h3">The next-generation AutoCompounder.</h3><p>We’re rebuilding the AutoCompounder around everything the field has taught us: more precision, more traceability, and a platform that grows with the pharmacy. We’ll show it when it’s ready.</p></div>
+  </article>
+</div>`;
 
 /* ================= PAGES ================= */
 export const pages = {};
@@ -148,26 +165,25 @@ export const pages = {};
 /* ---------- HOME ---------- */
 pages['/'] = {
   file: 'index.html',
-  title: 'BetteRx — Precision manufacturing for personalized medicine',
-  description: 'The AutoCompounder is a benchtop automated compounding system that makes personalized pills and gummies on site, on demand, for 503A compounding pharmacies.',
+  title: 'BetteRx — Medicine, made for you',
+  description: 'BetteRx is advancing personalized medicine, building the technology that lets compounding pharmacies make medication for one person safely, consistently and at scale. Formerly Vitae Industries.',
   body: () => `
 <section class="hero" aria-labelledby="hero-t">
   <div class="wrap">
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Precision manufacturing for personalized medicine</p>
-        <h1 id="hero-t" class="h-display">Every dose, exactly right.</h1>
-        <p class="lead">The AutoCompounder is a compact benchtop system that makes personalized pills and gummies on site, on demand. Pharmaceutical-grade consistency for the neighborhood compounding pharmacy.</p>
+        <p class="eyebrow">Personalized medicine, made precisely</p>
+        <h1 id="hero-t" class="h-display">Medicine, made for you.</h1>
+        <p class="lead">Most medicine is made for the average patient. Compounding makes it for one: the strength, the form and the ingredients a person actually needs. BetteRx builds the technology that lets pharmacies do that safely, consistently and at scale.</p>
         <div class="hero__ctas">
-          <a class="btn btn--primary btn--lg" href="/contact?interest=Demo">Book a demo ${icon.arrow}</a>
-          <a class="btn btn--ghost btn--lg" href="https://www.youtube.com/watch?v=${SITE.videos[0]}" data-video-modal="${SITE.videos[0]}">${icon.play} Watch it work</a>
+          <a class="btn btn--primary btn--lg" href="#mission">Our mission ${icon.arrow}</a>
+          <a class="btn btn--ghost btn--lg" href="/company">Read our story</a>
         </div>
       </div>
-      <div class="hero__media">
-        ${productImg({ eager: true, sizes: '(min-width:1024px) 50vw, 100vw' })}
-        <span class="chip chip--a"><i></i><b>500K+</b> doses dispensed</span>
-        <span class="chip chip--b"><b>2 × 2 × 2 ft</b> benchtop</span>
-        <span class="chip chip--c"><b>Multiple strengths</b> · one formula</span>
+      <div class="hero__media hero__media--art">
+        <div class="one">${madeForOne('hero1')}</div>
+        <span class="chip chip--mass"><i class="i--grey"></i>Mass-produced: made for the average</span>
+        <span class="chip chip--made"><i></i><b>Compounded</b> · made for one</span>
       </div>
     </div>
     <div class="trust" aria-label="Credentials">
@@ -178,19 +194,48 @@ pages['/'] = {
   </div>
 </section>
 
+<section class="sec" id="mission" aria-labelledby="mission-t">
+  <div class="wrap">
+    <div class="mission">
+      <p class="eyebrow">Our mission</p>
+      <h2 id="mission-t" class="mission__statement">To advance personalized medicine, and make compounded medication <em>safer</em> and <em>more accessible</em>, through technology.</h2>
+    </div>
+    <div class="sec-head" style="margin-top:clamp(56px,7vw,96px);margin-bottom:clamp(28px,4vw,44px)"><p class="eyebrow eyebrow--plain" style="color:var(--s-500)">What we believe</p></div>
+    ${beliefs()}
+  </div>
+</section>
+
+<section class="sec sec--mist" id="journey" aria-labelledby="journey-t">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Where we come from. Where we’re going.</p><h2 id="journey-t" class="h2">Finishing what Vitae started.</h2><p class="lead">BetteRx Compounding Inc. was formed to acquire the assets of Vitae Industries and carry its work to the finish line.</p></div>
+    ${journey('home')}
+  </div>
+</section>
+
 <section class="sec dark" aria-labelledby="traction-t">
   <div class="wrap">
     <div class="traction">
-      <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Traction</p><h2 id="traction-t" class="h2">Already in pharmacies. Already making doses.</h2><p class="lead">AutoCompounders are installed and dispensing across the United States today.</p></div>
+      <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Traction</p><h2 id="traction-t" class="h2">Already in pharmacies. Already making doses.</h2><p class="lead">AutoCompounders are installed and dispensing across the United States today. That’s the foundation the next generation is built on.</p></div>
       <figure class="usmap rv">${usMap()}<figcaption><i aria-hidden="true"></i>Installation locations shown are illustrative until verified data is supplied.</figcaption></figure>
     </div>
     <div style="margin-top:clamp(40px,5vw,64px)">${stats()}</div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="compare-t">
+<section class="sec" aria-labelledby="doors-t">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">The problem</p><h2 id="compare-t" class="h2">Compounding is still done by hand.</h2><p class="lead">Capsules filled one at a time. Mortar and pestle. A new batch for every strength. It’s slow, hard to make consistent, and hard to scale. BetteRx automates it.</p></div>
+    <div class="sec-head"><p class="eyebrow">Who we serve</p><h2 id="doors-t" class="h2">For everyone who believes medicine should be personal.</h2></div>
+    <div class="doors">
+      <a class="door rv" href="/patients"><span class="door__k">For patients</span><h3 class="h3">For people who want medicine made for them.</h3><p>You’ve done the reading. You know your body isn’t average. Here’s how compounded medication works, and what to ask.</p><span class="link">Why it matters ${icon.arrow}</span></a>
+      <a class="door rv rv-d1" href="/product"><span class="door__k">For pharmacies</span><h3 class="h3">For the pharmacists who make it.</h3><p>Personalized doses with the consistency of manufacturing: multiple strengths from one formula, ready to dispense.</p><span class="link">Explore the platform ${icon.arrow}</span></a>
+      <a class="door door--dark rv rv-d2" href="/investors"><span class="door__k">For investors</span><h3 class="h3">For partners who want to build it with us.</h3><p>A proven technology, an installed base and a clear mission. See where we’re taking it.</p><span class="link">The opportunity ${icon.arrow}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--mist" aria-labelledby="compare-t">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">The problem</p><h2 id="compare-t" class="h2">Compounding is still done by hand.</h2><p class="lead">Capsules filled one at a time. Mortar and pestle. A new batch for every strength. It’s slow, hard to make consistent, and hard to scale. That’s the gap between personalized medicine and the people who need it.</p></div>
     <div class="compare">
       <div class="compare__col compare__col--old rv"><div class="compare__head"><span class="compare__tag">Manual compounding today</span></div><dl>
         ${[['Time', 'Hand-filled capsules and manual finishing for every order.'], ['Consistency', 'Results depend on the technician and the day.'], ['Strengths', 'A separate formula prep for each strength.'], ['Labor', 'A pharmacist or technician is tied up for the whole run.'], ['Waste', 'Extra prep, extra ingredients, and scraping or polishing to finish.']].map(([k, v]) => `<div class="compare__row"><dt>${k}</dt><dd>${icon.minus}<span>${v}</span></dd></div>`).join('')}
@@ -202,29 +247,14 @@ pages['/'] = {
   </div>
 </section>
 
-<section class="sec sec--mist" id="how-it-works" aria-labelledby="how-t">
+<section class="sec" id="how-it-works" aria-labelledby="how-t">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">How it works</p><h2 id="how-t" class="h2">Three steps. Then walk away.</h2></div>
+    <div class="sec-head"><p class="eyebrow">How it works</p><h2 id="how-t" class="h2">Three steps. Then walk away.</h2><p class="lead">The pharmacist stays in control of the formula. The AutoCompounder does the repetitive, precise work.</p></div>
     ${stepper()}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="spot-t">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">The AutoCompounder</p><h2 id="spot-t" class="h2">Built for the bench you already have.</h2></div>
-    ${spotlight()}
-  </div>
-</section>
-
-<section class="sec sec--mist" aria-labelledby="plat-t">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">The platform</p><h2 id="plat-t" class="h2">Hardware, consumables and software. One system.</h2><p class="lead">The AutoCompounder is placed once. Cartridges, vetted formulas and software are used on every run.</p></div>
-    ${platformCards()}
-    <figure class="shot rv" style="margin-top:clamp(32px,4vw,56px)">${img('lab-cloud', 'The AutoCompounder on a lab bench beside a monitor showing BetteRx Cloud, with labelled BetteRx cartridges above', { w: 2400, h: 1351, sizes: '(min-width:1280px) 1240px, 100vw' })}</figure>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="safety-t">
+<section class="sec sec--mist" aria-labelledby="safety-t">
   <div class="wrap comp">
     <div style="display:grid;gap:22px">
       <p class="eyebrow">Safety &amp; compliance</p>
@@ -242,16 +272,9 @@ pages['/'] = {
   <div class="wrap" style="margin-top:32px"><a class="link" href="/safety">Our approach to safety &amp; compliance ${icon.arrow}</a></div>
 </section>
 
-<section class="sec sec--mist" aria-labelledby="video-t">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">See it run</p><h2 id="video-t" class="h2">Watch the AutoCompounder.</h2></div>
-    <div class="videos videos--single">${videoCard(SITE.videos[0], 'System demonstration', 'The AutoCompounder at work')}</div>
-  </div>
-</section>
-
 <section class="sec" aria-labelledby="team-t">
   <div class="wrap">
-    <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;max-width:none;gap:20px"><div style="display:grid;gap:20px;max-width:640px"><p class="eyebrow">Leadership</p><h2 id="team-t" class="h2">The team building the AutoCompounder.</h2></div><a class="link" href="/company#team">Meet the team ${icon.arrow}</a></div>
+    <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;max-width:none;gap:20px"><div style="display:grid;gap:20px;max-width:640px"><p class="eyebrow">Leadership</p><h2 id="team-t" class="h2">The people finishing what Vitae started.</h2></div><a class="link" href="/company#team">Meet the team ${icon.arrow}</a></div>
     <div class="team team--3">${TEAM.map((p) => person(p)).join('')}${memorialCard()}</div>
   </div>
 </section>
@@ -264,16 +287,72 @@ ${ctaBlock()}
 `,
 };
 
-/* ---------- PRODUCT ---------- */
+/* ---------- PATIENTS ---------- */
+pages['/patients'] = {
+  file: 'patients/index.html',
+  title: 'For patients — Medicine made for you | BetteRx',
+  description: 'Your body isn’t average. Learn how compounded medication is made for one person, why people choose it, and what to ask your pharmacist.',
+  body: () => `
+<section class="phero phero--split" aria-labelledby="pt-t"><div class="wrap phero__grid">
+  <div class="phero__in"><p class="eyebrow">For patients</p><h1 id="pt-t" class="h1">Your body isn’t average. Your medicine shouldn’t have to be.</h1><p class="lead">Mass-produced medicine comes in the strengths and forms that serve the most people. Compounded medication is prepared by a pharmacist for one person, from a prescription written for them. We build the technology that helps pharmacies make it precisely.</p><div class="hero__ctas"><a class="btn btn--primary btn--lg" href="#why">Why people choose it ${icon.arrow}</a><a class="btn btn--ghost btn--lg" href="#ask">What to ask</a></div></div>
+  <div class="phero__media"><div class="one one--sm">${madeForOne('pt1')}</div></div>
+</div></section>
+
+<section class="sec" id="why" aria-labelledby="why-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Made for one</p><h2 id="why-t" class="h2">Why people choose compounded medication.</h2><p class="lead">For people who take the time to understand what their body needs, a one-size-fits-all product isn’t always the right fit.</p></div>
+  <div class="grid grid--3">
+    ${[
+      [icon.layers, 'A strength that isn’t sold', 'Commercial products come in set strengths. Your prescriber may want something in between, or something lower to start.'],
+      [icon.tablet, 'A form you can actually take', 'A gummy or chewable instead of a tablet that’s hard to swallow. The right form can be the difference between taking a medication and skipping it.'],
+      [icon.shield, 'Without what you react to', 'Leave out a dye, filler or other inactive ingredient you’re sensitive to, such as gluten or lactose.'],
+      [icon.users, 'Hormone therapy, tailored', 'Hormone therapy is often adjusted over time. Compounding lets a prescriber tailor the strength and form to the person.'],
+      [icon.pill, 'Fewer things to manage', 'Where appropriate, more than one ingredient can be prepared in a single dose, so there’s less to keep track of.'],
+      [icon.paw, 'For the pets you love', 'Animals often need doses, sizes and flavors that no commercial product offers.'],
+    ].map(([i, t, d], k) => `<article class="card rv rv-d${k % 3}"><div class="card__icon">${i}</div><h3 class="h4">${t}</h3><p class="muted">${d}</p></article>`).join('')}
+  </div>
+</div></section>
+
+<section class="sec dark" aria-labelledby="pp-t"><div class="wrap split">
+  <div style="display:grid;gap:22px"><p class="eyebrow">Personal, and precise</p><h2 id="pp-t" class="h2">Personal should also mean precise.</h2><p class="lead">Compounding has always asked a trade-off: personal, but made by hand. Hand-made means results can vary from batch to batch and day to day. We’re working to remove that trade-off, with technology that makes every dose the same careful way and keeps a record of how it was made.</p></div>
+  <ul class="checks checks--dark">${['Each dose made to the strength on your prescription', 'Vetted formulas, prepared the same way every time', 'A record of what was made, to support traceability', 'Your pharmacist stays in charge of your medication'].map((c) => `<li>${icon.check}<span>${c}</span></li>`).join('')}</ul>
+</div></section>
+
+<section class="sec sec--mist" id="ask" aria-labelledby="ask-t"><div class="wrap split" style="align-items:start">
+  <div style="display:grid;gap:22px;position:sticky;top:110px"><p class="eyebrow">Be an informed patient</p><h2 id="ask-t" class="h2">Questions worth asking your pharmacist.</h2><p class="lead">You took the time to understand what your body needs. These questions help you understand how your medication is made.</p></div>
+  <ol class="qlist">
+    ${[
+      ['Is the pharmacy licensed to compound in my state?', 'Compounding pharmacies are licensed and inspected by state boards of pharmacy.'],
+      ['Which standards do you follow for non-sterile compounding?', 'Ask how the pharmacy meets recognized standards, such as USP chapter 795.'],
+      ['How do you make sure every dose has the right strength?', 'Ask about the equipment, the formulas and the checks used for each batch.'],
+      ['What inactive ingredients are in my medication?', 'Especially if you have allergies or sensitivities.'],
+      ['How should I store it, and when does it expire?', 'Compounded medications carry a beyond-use date. Ask what it is.'],
+      ['Is it made by hand, or with automated equipment?', 'Both can be done well. It’s worth knowing which, and how it’s checked.'],
+    ].map(([q, a]) => `<li class="rv"><h3>${q}</h3><p>${a}</p></li>`).join('')}
+  </ol>
+</div></section>
+
+<section class="sec" aria-labelledby="get-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">How it works</p><h2 id="get-t" class="h2">From your prescriber to you.</h2></div>
+  <div class="grid grid--3">
+    ${[['Talk to your prescriber', 'Discuss whether a compounded medication makes sense for you, and what strength and form you need.'], ['The prescription goes to a compounding pharmacy', 'Your prescriber sends a prescription written for you to a licensed compounding pharmacy.'], ['Your pharmacist prepares it for you', 'The pharmacist prepares your medication from that prescription, then counsels you on how to take and store it.']].map(([t, d], k) => `<article class="card rv rv-d${k}"><span class="step__n step__n--static">0${k + 1}</span><h3 class="h4">${t}</h3><p class="muted">${d}</p></article>`).join('')}
+  </div>
+  <aside class="note" aria-label="Important information"><p><strong>Important:</strong> BetteRx makes compounding technology for licensed pharmacies. We don’t sell medication, and nothing on this site is medical advice. Compounded medications are not FDA-approved, which means the FDA does not review them for safety, effectiveness or quality before they are made. Talk to your prescriber about whether a compounded medication is right for you.</p></aside>
+</div></section>
+
+${ctaBlock({ eyebrow: 'Follow the journey', title: 'Medicine should fit the person. We’re building toward that.', text: 'Follow our progress as we build the next-generation AutoCompounder.', primary: ['Read our story', '/company'], secondary: ['Follow on LinkedIn', SITE.linkedin], link: ['Questions? Get in touch', '/contact?interest=Other'] })}
+`,
+};
+
+/* ---------- PRODUCT (For pharmacies) ---------- */
 pages['/product'] = {
   file: 'product/index.html',
-  title: 'The AutoCompounder — Benchtop automated compounding | BetteRx',
-  description: 'A compact, benchtop automated compounding system for 503A pharmacies. Make pills and gummies in multiple strengths from one formula, ready to dispense.',
-  schema: [faqSchema, { '@context': 'https://schema.org', '@type': 'Product', name: 'AutoCompounder', brand: { '@type': 'Brand', name: 'BetteRx' }, description: 'Compact, benchtop automated compounding system that produces personalized oral dosage forms, such as pills and gummies, on site and on demand.', image: SITE.url + '/assets/img/autocompounder-1200.webp', manufacturer: { '@type': 'Organization', name: SITE.legal } }],
+  title: 'For pharmacies — The AutoCompounder | BetteRx',
+  description: 'A compact, benchtop automated compounding system for 503A pharmacies. Make pills and gummies in multiple strengths from one formula, ready to dispense. The next generation is in development.',
+  schema: [faqSchema, { '@context': 'https://schema.org', '@type': 'Product', name: 'AutoCompounder', brand: { '@type': 'Brand', name: 'BetteRx' }, description: 'Compact, benchtop automated compounding system that produces personalized oral dosage forms, such as pills and gummies, on site and on demand.', image: SITE.url + '/og-image.png', manufacturer: { '@type': 'Organization', name: SITE.legal } }],
   body: () => `
 <section class="phero phero--split" aria-labelledby="p-t"><div class="wrap phero__grid">
-  <div class="phero__in"><p class="eyebrow">The AutoCompounder</p><h1 id="p-t" class="h1">Personalized medicine, manufactured.</h1><p class="lead">A compact, benchtop automated compounding system. It produces personalized oral dosage forms, such as pills and gummies, on site and on demand.</p><div class="hero__ctas"><a class="btn btn--primary btn--lg" href="/contact?interest=Demo">Book a demo ${icon.arrow}</a><a class="btn btn--ghost btn--lg" href="#specs">View specifications</a></div></div>
-  <div class="phero__media">${productImg({ eager: true, sizes: '(min-width:1024px) 50vw, 100vw' })}</div>
+  <div class="phero__in"><p class="eyebrow">For pharmacies</p><h1 id="p-t" class="h1">Personalized medicine, manufactured.</h1><p class="lead">The AutoCompounder is a compact, benchtop automated compounding system. It makes personalized oral dosage forms, such as pills and gummies, on site and on demand. It’s in pharmacies today, and the next generation is in development.</p><div class="hero__ctas"><a class="btn btn--primary btn--lg" href="/contact?interest=Demo">Book a demo ${icon.arrow}</a><a class="btn btn--ghost btn--lg" href="/contact?interest=Beta%20program">Join the beta</a></div></div>
+  <div class="phero__media"><div class="ng ng--card dark">${nextGen('ng-prod')}</div></div>
 </div></section>
 
 <section class="sec" aria-labelledby="makes-t"><div class="wrap">
@@ -286,7 +365,6 @@ pages['/product'] = {
 <section class="sec sec--mist" aria-labelledby="wf-t"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Workflow</p><h2 id="wf-t" class="h2">Prepare. Load. Print.</h2><p class="lead">The pharmacist stays in control of the formula. The AutoCompounder does the repetitive, precise work.</p></div>
   ${stepper()}
-  <figure class="shot rv" style="margin-top:clamp(40px,5vw,64px)">${img('lab-preparation', 'The AutoCompounder beside a monitor showing a new preparation with medication, strength and dosage form fields', { w: 2400, h: 1351, sizes: '(min-width:1280px) 1240px, 100vw' })}</figure>
 </div></section>
 
 <section class="sec" aria-labelledby="form-t"><div class="wrap split">
@@ -295,30 +373,34 @@ pages['/product'] = {
   <div class="stats stats--light" style="grid-template-columns:1fr"><div class="stat" data-count="300"><div class="stat__value"><span class="n">300</span><em>+</em></div><div class="stat__label">compound formulary APIs</div></div></div>
 </div></section>
 
-<section class="sec sec--mist" aria-labelledby="side-t"><div class="wrap split split--r">
+<section class="sec sec--mist" aria-labelledby="side-t"><div class="wrap split">
   <div style="display:grid;gap:22px"><p class="eyebrow">Onboarding &amp; support</p><h2 id="side-t" class="h2">Minimal training. Real support.</h2><p class="lead">The AutoCompounder is designed to be learned in a day, not a semester. Onboarding support is included with every installation.</p>
     <ul class="checks">${['Installation and setup by the BetteRx team', 'Hands-on onboarding for pharmacists and technicians', 'Step-by-step <a href="/learn" style="color:var(--blue)">AutoCompounder guide</a>', `Ongoing support ${ph('support hours / SLA from BetteRx')}`].map((c) => `<li>${icon.check}<span>${c}</span></li>`).join('')}</ul></div>
-  <div style="max-width:460px;margin-inline:auto">${sideImg()}</div>
+  <aside class="beta dark" aria-labelledby="pbeta-t"><span class="badge badge--dark"><i></i>Limited time</span><h3 id="pbeta-t" class="h3">Help shape the next AutoCompounder.</h3><p class="muted">Focus-group pharmacies receive <strong style="color:#fff">free installation</strong> for a limited time, and a direct line to the team building the next generation.</p><a class="link" href="/contact?interest=Beta%20program">Apply for the beta ${icon.arrow}</a></aside>
 </div></section>
 
-<section class="sec" aria-labelledby="vet-t"><div class="wrap split">
-  <figure class="shot">${img('lab-progesterone', 'The AutoCompounder with a monitor showing a 200 mg progesterone troche task sequence', { w: 2400, h: 1351, sizes: '(min-width:1024px) 50vw, 100vw' })}</figure>
-  <div style="display:grid;gap:22px"><p class="eyebrow">Veterinary compounding</p><h2 id="vet-t" class="h2">Precise doses for every patient. Including the four-legged ones.</h2><p class="lead">Animals often need doses no commercial product offers. The AutoCompounder prints smaller, precise dosage forms for veterinary needs, across a range of API strengths.</p></div>
+<section class="sec" aria-labelledby="vet-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Veterinary compounding</p><h2 id="vet-t" class="h2">Precise doses for every patient. Including the four-legged ones.</h2><p class="lead">Animals often need doses no commercial product offers. The AutoCompounder prints smaller, precise dosage forms for veterinary needs, across a range of API strengths.</p></div>
 </div></section>
 
-<section class="sec sec--mist" id="specs" aria-labelledby="spec-t"><div class="wrap split" style="align-items:start">
+<section class="sec sec--mist" aria-labelledby="video-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">See it run</p><h2 id="video-t" class="h2">Watch the AutoCompounder.</h2></div>
+  <div class="videos videos--single">${videoCard(SITE.videos[0], 'System demonstration', 'The AutoCompounder at work')}</div>
+</div></section>
+
+<section class="sec" id="specs" aria-labelledby="spec-t"><div class="wrap split" style="align-items:start">
   <div style="display:grid;gap:22px"><p class="eyebrow">Specifications</p><h2 id="spec-t" class="h2">The details.</h2><p class="lead">Highlighted fields will be completed with verified figures from BetteRx.</p><a class="link" href="/contact?interest=Demo">Request a full spec sheet ${icon.arrow}</a></div>
   <table class="spec"><caption class="sr-only">AutoCompounder specifications</caption><tbody>
-    ${[['Footprint', 'Approx. 2 ft × 2 ft × 2 ft, benchtop'], ['Dosage forms', 'Pills, gummies and other oral dosage forms'], ['Strengths per formula', 'Multiple, from a single preparation'], ['Compounding category', '503A, non-sterile (including veterinary)'], ['Formulary', '300+ compound APIs with vetted formulas'], ['Loading', 'Clip-in BetteRx cartridges'], ['Operator input', 'Drug, strength(s) and quantity'], ['Training', 'Minimal; onboarding support included'], ['Throughput', ph('doses per hour from BetteRx')], ['Dose accuracy', ph('verified accuracy figure from BetteRx')], ['Power', ph('electrical requirements')], ['Weight', ph('weight')], ['Software', 'BetteRx Cloud'], ['Warranty', ph('warranty terms')]].map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
+    ${[['Footprint', 'Approx. 2 ft × 2 ft × 2 ft, benchtop'], ['Dosage forms', 'Pills, gummies and other oral dosage forms'], ['Strengths per formula', 'Multiple, from a single preparation'], ['Compounding category', '503A, non-sterile (including veterinary)'], ['Formulary', '300+ compound APIs with vetted formulas'], ['Loading', 'BetteRx cartridges'], ['Operator input', 'Drug, strength(s) and quantity'], ['Training', 'Minimal; onboarding support included'], ['Throughput', ph('doses per hour from BetteRx')], ['Dose accuracy', ph('verified accuracy figure from BetteRx')], ['Power', ph('electrical requirements')], ['Weight', ph('weight')], ['Software', 'BetteRx Cloud'], ['Warranty', ph('warranty terms')]].map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
   </tbody></table>
 </div></section>
 
-<section class="sec" id="faq" aria-labelledby="faq-t"><div class="wrap split" style="align-items:start">
+<section class="sec sec--mist" id="faq" aria-labelledby="faq-t"><div class="wrap split" style="align-items:start">
   <div style="display:grid;gap:22px"><p class="eyebrow">FAQ</p><h2 id="faq-t" class="h2">Questions, answered.</h2><p class="lead">Still curious? <a href="/contact" style="color:var(--blue)">Talk to our team</a>.</p></div>
   ${faqHtml()}
 </div></section>
 
-${ctaBlock()}
+${ctaBlock({ eyebrow: 'Book a demo', title: 'Bring precision compounding to your pharmacy.', text: 'See the AutoCompounder run a real formula. We’ll walk you through the workflow, the formulary and onboarding.', primary: ['Book a demo', '/contact?interest=Demo'], secondary: [SITE.phone, `tel:${SITE.tel}`] })}
 `,
 };
 
@@ -328,7 +410,7 @@ pages['/safety'] = {
   title: 'Safety & compliance — DQSA, 503A and PDG | BetteRx',
   description: 'How BetteRx approaches safety: built to DQSA standards, designed for 503A non-sterile compounding, and the first compounding-focused member of the Partnership for DSCSA Governance.',
   body: () => `
-<section class="phero" aria-labelledby="s-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Safety &amp; compliance</p><h1 id="s-t" class="h1">Consistency is a safety feature.</h1><p class="lead">Compounding exists because patients need medicines made for them. Automation makes those medicines more consistent, better documented, and easier to trace.</p></div></div></section>
+<section class="phero" aria-labelledby="s-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Safety &amp; compliance</p><h1 id="s-t" class="h1">Consistency is a safety feature.</h1><p class="lead">Compounding exists because patients need medicines made for them. Making those medicines safer is half of our mission: automation makes them more consistent, better documented, and easier to trace.</p></div></div></section>
 
 <section class="sec" aria-labelledby="dqsa-t"><div class="wrap split" style="align-items:start">
   <div style="display:grid;gap:22px"><p class="eyebrow">Background</p><h2 id="dqsa-t" class="h2">Why the DQSA exists.</h2></div>
@@ -355,39 +437,60 @@ pages['/safety'] = {
   <div style="display:grid;gap:22px"><p class="eyebrow">Our approach</p><h2 id="q-t" class="h2">Quality and traceability, by design.</h2><p class="lead">Every element of the workflow is built to reduce variability and leave a record.</p></div>
   <ul class="comp__list">
     <li class="rv"><span class="ic">${icon.doc}</span><div><h3>Vetted formulas</h3><p>Compounds are prepared from BetteRx formulas with dosage-form-specific inactive ingredients.</p></div></li>
-    <li class="rv"><span class="ic">${icon.cartridge}</span><div><h3>Controlled loading</h3><p>Compound is loaded into BetteRx cartridges that clip into the machine. The same handoff, every time.</p></div></li>
+    <li class="rv"><span class="ic">${icon.cartridge}</span><div><h3>Controlled loading</h3><p>Compound is loaded into BetteRx cartridges. The same handoff, every time.</p></div></li>
     <li class="rv"><span class="ic">${icon.layers}</span><div><h3>Precise, per-patient dosing</h3><p>The operator enters drug, strength(s) and quantity. The AutoCompounder produces each dose to that entry.</p></div></li>
     <li class="rv"><span class="ic">${icon.route}</span><div><h3>Run records</h3><p>Preparations and batches are recorded in BetteRx Cloud to support documentation and traceability.</p></div></li>
     <li class="rv"><span class="ic">${icon.shield}</span><div><h3>Quality system</h3><p>${ph('Validation, QA and documentation details from BetteRx')}</p></div></li>
   </ul>
 </div></section>
 
-${ctaBlock({ title: 'See how the AutoCompounder fits your quality program.', text: 'Our team will walk you through the workflow, records and onboarding.' })}
+${ctaBlock({ eyebrow: 'Book a demo', title: 'See how the AutoCompounder fits your quality program.', text: 'Our team will walk you through the workflow, records and onboarding.', primary: ['Book a demo', '/contact?interest=Demo'], secondary: [SITE.phone, `tel:${SITE.tel}`] })}
 `,
 };
 
-/* ---------- COMPANY ---------- */
+/* ---------- COMPANY (Our story) ---------- */
 pages['/company'] = {
   file: 'company/index.html',
-  title: 'Company — Mission, story and team | BetteRx',
-  description: 'BetteRx Compounding Inc., formerly Vitae Industries, is based in Warwick, Rhode Island. Our mission: make personalized medication as scalable and accessible as generic drugs.',
+  title: 'Our story — Mission, beliefs and team | BetteRx',
+  description: 'BetteRx Compounding Inc. was formed to acquire Vitae Industries’ assets and finish what Vitae started. Our mission: advance personalized medicine, and make compounded medication safer and more accessible, through technology.',
   body: () => `
-<section class="phero" aria-labelledby="c-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Our mission</p><h1 id="c-t" class="h1">Make personalized medication as scalable as generic drugs.</h1><p class="lead">Safer. More effective. As accessible as the generics on every pharmacy shelf. That’s the job.</p></div></div></section>
+<section class="phero" aria-labelledby="c-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Our story</p><h1 id="c-t" class="h1">Medicine made for the person, not the masses.</h1><p class="lead">${MISSION.replace('To advance', 'Our mission is to advance')}</p></div></div></section>
 
-<section class="sec" aria-labelledby="story-t"><div class="wrap split" style="align-items:start">
-  <div style="display:grid;gap:22px;position:sticky;top:110px"><p class="eyebrow">Our story</p><h2 id="story-t" class="h2">A decade of engineering, in one benchtop machine.</h2><p class="lead">The AutoCompounder began as Vitae Industries. BetteRx acquired Vitae’s technology and is bringing it to compounding pharmacies nationwide.</p></div>
+<section class="sec" aria-labelledby="why-t"><div class="wrap split" style="align-items:start">
+  <div style="display:grid;gap:22px;position:sticky;top:110px"><p class="eyebrow">Why we exist</p><h2 id="why-t" class="h2">Precision and personalization shouldn’t be a trade-off.</h2></div>
+  <div class="prose prose--lg">
+    <p>Most medication is designed for the average patient, in the strengths and forms that serve the largest number of people. That works for many. It doesn’t work for everyone.</p>
+    <p>Compounding pharmacists fill that gap, preparing medication for one person from one prescription. But compounding is still largely done by hand, which makes it slow, hard to keep consistent and hard to scale.</p>
+    <p>We believe technology can change that. A dose made for one person should be as precise and as well documented as one made for millions, and tailored medicine shouldn’t be scarce.</p>
+    <p><strong>BetteRx Compounding Inc. was formed to acquire the assets of Vitae Industries and finish what Vitae started:</strong> bringing precise, automated manufacturing to the pharmacy counter.</p>
+  </div>
+</div></section>
+
+<section class="sec sec--mist" aria-labelledby="bel-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">What we believe</p><h2 id="bel-t" class="h2">Four beliefs behind everything we build.</h2></div>
+  ${beliefs()}
+</div></section>
+
+<section class="sec" id="next" aria-labelledby="next-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Where we come from. Where we’re going.</p><h2 id="next-t" class="h2">This is where we’re coming from. This is where we’re going.</h2><p class="lead">We’re under construction, on purpose. The foundation is proven in the field. What comes next is being built now.</p></div>
+  ${journey('co')}
+</div></section>
+
+<section class="sec sec--mist" aria-labelledby="story-t"><div class="wrap split" style="align-items:start">
+  <div style="display:grid;gap:22px;position:sticky;top:110px"><p class="eyebrow">Milestones</p><h2 id="story-t" class="h2">A decade of engineering, and the next chapter.</h2><p class="lead">The AutoCompounder began at Vitae Industries. BetteRx acquired Vitae’s technology to bring it to compounding pharmacies nationwide.</p></div>
   <ol class="tl">
     <li class="rv"><p class="tl__y">2014</p><h3>Development begins</h3><p>Daniel DeCiccio, a Brown University biomedical engineer, starts building the AutoCompounder.</p></li>
     <li class="rv"><p class="tl__y">2017</p><h3>A “toaster-size 3D printer that can make drugs”</h3><p>Bloomberg covers Vitae Industries and the AutoCompounder.</p></li>
     <li class="rv"><p class="tl__y">2020</p><h3>Answering COVID-19</h3><p>Vitae turns its 3D printing capability to ventilator connectors, as reported by the New York Post.</p></li>
     <li class="rv"><p class="tl__y">2023</p><h3>In The New York Times</h3><p>Vitae Industries is cited in the Times’ reporting on telehealth compounding.</p></li>
-    <li class="rv"><p class="tl__y">${ph('year')}</p><h3>BetteRx acquires Vitae’s technology</h3><p>BetteRx Compounding Inc. carries the AutoCompounder forward from Warwick, Rhode Island.</p></li>
+    <li class="rv"><p class="tl__y">${ph('year')}</p><h3>BetteRx acquires Vitae’s assets</h3><p>BetteRx Compounding Inc. is formed to acquire Vitae Industries’ technology and finish what Vitae started, from Warwick, Rhode Island.</p></li>
     <li class="rv is-now"><p class="tl__y">Today</p><h3>28 pharmacies. 500K+ doses.</h3><p>AutoCompounders are installed in pharmacies nationwide, with 300+ APIs in the formulary.</p></li>
+    <li class="rv is-next"><p class="tl__y">Next</p><h3>The next-generation AutoCompounder</h3><p>In development. Built on everything the first generation taught us.</p></li>
   </ol>
 </div></section>
 
-<section class="sec sec--mist" id="team" aria-labelledby="t-t"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Team</p><h2 id="t-t" class="h2">The people behind the AutoCompounder.</h2></div>
+<section class="sec" id="team" aria-labelledby="t-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Team</p><h2 id="t-t" class="h2">The people finishing what Vitae started.</h2></div>
   <div class="team team--3">${TEAM.map((p) => person(p, true)).join('')}</div>
   <aside class="memoriam rv" aria-labelledby="mem-t">
     <div class="memoriam__img"><img src="/assets/img/team/${MEMORIAM.img}.webp" width="800" height="800" alt="Portrait of Thomas DePetrillo" loading="lazy" decoding="async"></div>
@@ -401,10 +504,9 @@ pages['/company'] = {
   </aside>
 </div></section>
 
-<section class="sec" aria-labelledby="loc-t"><div class="wrap split">
-  <div style="display:grid;gap:22px"><p class="eyebrow">Headquarters</p><h2 id="loc-t" class="h2">Warwick, Rhode Island.</h2><p class="lead">Engineered and supported from New England.</p>
-    <dl class="dl"><div><dt>Address</dt><dd><a href="${mapsUrl}" rel="noopener">${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div><div><dt>Phone</dt><dd><a href="tel:${SITE.tel}">${SITE.phone}</a></dd></div></dl></div>
-  <figure class="shot">${img('lab-cloud', 'The AutoCompounder and BetteRx Cloud in a lab setting', { w: 2400, h: 1351, sizes: '(min-width:1024px) 50vw, 100vw' })}</figure>
+<section class="sec sec--mist" aria-labelledby="loc-t"><div class="wrap split">
+  <div style="display:grid;gap:22px"><p class="eyebrow">Headquarters</p><h2 id="loc-t" class="h2">Warwick, Rhode Island.</h2><p class="lead">Engineered and supported from New England.</p></div>
+  <dl class="dl"><div><dt>Address</dt><dd><a href="${mapsUrl}" rel="noopener">${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div><div><dt>Phone</dt><dd><a href="tel:${SITE.tel}">${SITE.phone}</a></dd></div></dl>
 </div></section>
 
 ${ctaBlock()}
@@ -415,23 +517,28 @@ ${ctaBlock()}
 pages['/investors'] = {
   file: 'investors/index.html',
   title: 'Investors — BetteRx',
-  description: 'BetteRx is automating personalized medicine: a hardware, consumables and software platform for 503A compounding pharmacies, with 28 installations and 500K+ doses dispensed.',
+  description: 'BetteRx was formed to acquire Vitae Industries’ assets and take its technology to scale: a hardware, consumables and software platform for 503A compounding pharmacies, with 28 installations and 500K+ doses dispensed.',
   body: () => `
-<section class="phero" aria-labelledby="i-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Investors</p><h1 id="i-t" class="h1">The compounding pharmacy, automated.</h1><p class="lead">Compounding is a large, essential and still largely manual industry. BetteRx brings the consistency of pharmaceutical manufacturing to the neighborhood pharmacy, with a platform that earns on every dose: hardware placed once, cartridges and vetted formulas consumed on every run, and software that records it all.</p><div class="hero__ctas"><a class="btn btn--primary btn--lg" href="#deck">Request the investor deck ${icon.arrow}</a></div></div></div></section>
+<section class="phero" aria-labelledby="i-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Investors</p><h1 id="i-t" class="h1">Finishing what Vitae started.</h1><p class="lead">BetteRx was formed to acquire the assets of Vitae Industries and take its technology to scale. Our mission is to advance personalized medicine, and make compounded medication safer and more accessible, through technology. The foundation is already in the field.</p><div class="hero__ctas"><a class="btn btn--primary btn--lg" href="#deck">Request the investor deck ${icon.arrow}</a><a class="btn btn--ghost btn--lg" href="/company">Read our story</a></div></div></div></section>
 
 <section class="sec dark" aria-labelledby="it-t"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Traction</p><h2 id="it-t" class="h2">Proven in the field.</h2></div>
+  <div class="sec-head"><p class="eyebrow">Traction</p><h2 id="it-t" class="h2">Proven in the field.</h2><p class="lead">Before the next chapter, the first one: AutoCompounders installed and making doses across the United States.</p></div>
   ${stats()}
 </div></section>
 
-<section class="sec" aria-labelledby="why-t"><div class="wrap">
+<section class="sec" aria-labelledby="th-t"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">The thesis</p><h2 id="th-t" class="h2">Personalized medicine needs a manufacturing layer.</h2><p class="lead">The demand is for medication made for the individual. The way it’s made has barely changed. We’re building the technology layer between the prescription and the patient: precise, documented and repeatable, in the pharmacy.</p></div>
+  ${journey('inv')}
+</div></section>
+
+<section class="sec sec--mist" aria-labelledby="why-t"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Why now</p><h2 id="why-t" class="h2">Three forces, converging.</h2></div>
   <div class="grid grid--3">
-    ${[[icon.users, 'Demand for personalized medicine', 'Patients and prescribers increasingly need doses, strengths and forms no commercial product offers, from human to veterinary care.'], [icon.shield, 'Regulatory pressure', 'Since the NECC outbreak and the DQSA, the bar for consistency, documentation and traceability keeps rising.'], [icon.clock, 'Pharmacist labor shortages', 'Pharmacies need to make more personalized doses with fewer hands. Automation lets one technician do far more.']].map(([i, t, d], k) => `<article class="card rv rv-d${k}"><div class="card__icon">${i}</div><h3 class="h3">${t}</h3><p class="muted">${d}</p></article>`).join('')}
+    ${[[icon.users, 'Demand for personalized medicine', 'Patients and prescribers increasingly want doses, strengths and forms no commercial product offers, from human to veterinary care.'], [icon.shield, 'Regulatory pressure', 'Since the NECC outbreak and the DQSA, the bar for consistency, documentation and traceability keeps rising.'], [icon.clock, 'Pharmacist labor shortages', 'Pharmacies need to make more personalized doses with fewer hands. Automation lets one technician do far more.']].map(([i, t, d], k) => `<article class="card rv rv-d${k}"><div class="card__icon">${i}</div><h3 class="h3">${t}</h3><p class="muted">${d}</p></article>`).join('')}
   </div>
 </div></section>
 
-<section class="sec sec--mist" aria-labelledby="bm-t"><div class="wrap">
+<section class="sec" aria-labelledby="bm-t"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Business model</p><h2 id="bm-t" class="h2">Hardware + recurring consumables + software.</h2><p class="lead">A razor-and-blades model with a regulatory moat: each installation drives ongoing cartridge, formula and software revenue.</p></div>
   ${platformCards()}
   <div class="grid grid--3" style="margin-top:clamp(28px,3vw,40px)">
@@ -439,19 +546,18 @@ pages['/investors'] = {
   </div>
 </div></section>
 
-<section class="sec" aria-labelledby="moat-t"><div class="wrap split">
-  <div style="display:grid;gap:22px"><p class="eyebrow">Defensibility</p><h2 id="moat-t" class="h2">Hard to copy, by design.</h2>
-    <ul class="checks">${['Engineering since 2014: a decade of development behind the AutoCompounder', '300+ API formulary with vetted, dosage-form-specific formulas', 'First compounding-focused member of the Partnership for DSCSA Governance', 'Installed base of 28 pharmacies and 500K+ doses dispensed', `Intellectual property ${ph('patents and filings from BetteRx')}`].map((c) => `<li>${icon.check}<span>${c}</span></li>`).join('')}</ul></div>
-  <figure class="shot">${img('lab-progesterone', 'The AutoCompounder with a monitor showing a progesterone troche task sequence', { w: 2400, h: 1351, sizes: '(min-width:1024px) 50vw, 100vw' })}</figure>
+<section class="sec sec--mist" aria-labelledby="moat-t"><div class="wrap split" style="align-items:start">
+  <div style="display:grid;gap:22px"><p class="eyebrow">Defensibility</p><h2 id="moat-t" class="h2">Hard to copy, by design.</h2><p class="lead">A decade of engineering, a vetted formulary and an installed base are not things a newcomer can buy off the shelf.</p></div>
+  <ul class="checks">${['Engineering since 2014: a decade of development behind the AutoCompounder', '300+ API formulary with vetted, dosage-form-specific formulas', 'First compounding-focused member of the Partnership for DSCSA Governance', 'Installed base of 28 pharmacies and 500K+ doses dispensed', `Intellectual property ${ph('patents and filings from BetteRx')}`].map((c) => `<li>${icon.check}<span>${c}</span></li>`).join('')}</ul>
 </div></section>
 
-<section class="sec sec--mist" aria-labelledby="it2-t"><div class="wrap">
+<section class="sec" aria-labelledby="it2-t"><div class="wrap">
   <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;max-width:none;gap:20px"><div style="display:grid;gap:20px"><p class="eyebrow">Team</p><h2 id="it2-t" class="h2">Leadership.</h2></div><a class="link" href="/company#team">Our team ${icon.arrow}</a></div>
   <div class="team team--3">${TEAM.map((p) => person(p)).join('')}${memorialCard()}</div>
 </div></section>
 
-<section class="sec" id="deck" aria-labelledby="deck-t"><div class="wrap contact">
-  <div style="display:grid;gap:22px"><p class="eyebrow">Investor relations</p><h2 id="deck-t" class="h2">Request the investor deck.</h2><p class="lead">For venture, strategic and health-system investors. We’ll follow up personally.</p>
+<section class="sec sec--mist" id="deck" aria-labelledby="deck-t"><div class="wrap contact">
+  <div style="display:grid;gap:22px"><p class="eyebrow">Investor relations</p><h2 id="deck-t" class="h2">Request the investor deck.</h2><p class="lead">For venture, strategic and health-system investors who share the mission. We’ll follow up personally.</p>
     <dl class="dl"><div><dt>Email</dt><dd><a href="mailto:${SITE.email}?subject=Investor%20inquiry">${SITE.email}</a></dd></div><div><dt>Phone</dt><dd><a href="tel:${SITE.tel}">${SITE.phone}</a></dd></div></dl></div>
   <div class="panel">${form({ id: 'investor-deck', subject: 'Investor deck request', interest: false, investor: true, submit: 'Request the deck', successTitle: 'Request received.', successText: 'We’ll be in touch shortly with the investor deck.' })}</div>
 </div></section>
@@ -468,7 +574,7 @@ pages['/press-and-blogs'] = {
 <section class="sec" aria-labelledby="art-t"><div class="wrap"><h2 id="art-t" class="sr-only">Articles</h2>${pressCards()}</div></section>
 <section class="sec sec--mist" aria-labelledby="media-t"><div class="wrap split">
   <div style="display:grid;gap:22px"><p class="eyebrow">Media inquiries</p><h2 id="media-t" class="h2">Writing about personalized medicine?</h2><p class="lead">We’re happy to talk about automated compounding, DQSA and the future of the pharmacy.</p><div><a class="btn btn--dark btn--lg" href="mailto:${SITE.email}?subject=Media%20inquiry">${icon.mail} ${SITE.email}</a></div></div>
-  <div style="display:grid;gap:12px"><p class="small muted">Brand assets</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn--ghost" href="/assets/img/brand/betterx-outline.svg" download>Logo · outline (SVG)</a><a class="btn btn--ghost" href="/assets/img/brand/betterx-solid.svg" download>Logo · solid (SVG)</a><a class="btn btn--ghost" href="/assets/img/autocompounder-2400.webp" download>Product image</a></div></div>
+  <div style="display:grid;gap:12px"><p class="small muted">Brand assets</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn--ghost" href="/assets/img/brand/betterx-outline.svg" download>Logo · outline (SVG)</a><a class="btn btn--ghost" href="/assets/img/brand/betterx-solid.svg" download>Logo · solid (SVG)</a></div></div>
 </div></section>
 `,
 };
@@ -491,10 +597,10 @@ pages['/learn'] = {
 /* ---------- CONTACT ---------- */
 pages['/contact'] = {
   file: 'contact/index.html',
-  title: 'Book a demo — Contact BetteRx',
+  title: 'Contact BetteRx — Demos, beta program, investors and press',
   description: 'Book an AutoCompounder demo, join the beta program, or contact BetteRx in Warwick, Rhode Island. info@simplybetterx.com · +1 (401) 208-2050.',
   body: () => `
-<section class="phero" aria-labelledby="ct-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Contact</p><h1 id="ct-t" class="h1">Book a demo.</h1><p class="lead">Tell us about your pharmacy. We’ll show you the AutoCompounder running a real formula and answer every question.</p></div></div></section>
+<section class="phero" aria-labelledby="ct-t"><div class="wrap"><div class="phero__in"><p class="eyebrow">Contact</p><h1 id="ct-t" class="h1">Get in touch.</h1><p class="lead">Pharmacies, prescribers, investors, press, or anyone who shares the mission: tell us a little about yourself and we’ll reply personally.</p></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap contact">
   <div style="display:grid;gap:28px">
     <dl class="dl">
@@ -502,7 +608,8 @@ pages['/contact'] = {
       <div><dt>Phone</dt><dd><a href="tel:${SITE.tel}">${SITE.phone}</a></dd></div>
       <div><dt>Address</dt><dd><a href="${mapsUrl}" rel="noopener">${SITE.street}<br>${SITE.city}, Rhode Island ${SITE.zip}</a></dd></div>
     </dl>
-    <aside class="beta dark" aria-labelledby="beta-t"><span class="badge" style="background:rgba(20,184,166,.15);color:#7DD3C8;border-color:rgba(20,184,166,.35)"><i></i>Limited time</span><h2 id="beta-t" class="h3">Join the beta program</h2><p class="muted">Focus-group pharmacies receive <strong style="color:#fff">free installation</strong> for a limited time. Help shape the next AutoCompounder.</p><a class="link" href="?interest=Beta%20program#contact-form">Apply for the beta ${icon.arrow}</a></aside>
+    <aside class="beta dark" aria-labelledby="beta-t"><span class="badge badge--dark"><i></i>Limited time</span><h2 id="beta-t" class="h3">Join the beta program</h2><p class="muted">Focus-group pharmacies receive <strong style="color:#fff">free installation</strong> for a limited time. Help shape the next AutoCompounder.</p><a class="link" href="?interest=Beta%20program#contact-form">Apply for the beta ${icon.arrow}</a></aside>
+    <p class="small muted">Patients: we don’t sell medication or give medical advice. For questions about your prescription, please contact your prescriber or pharmacist.</p>
   </div>
   <div class="panel" id="contact-form">${form({ id: 'contact', subject: 'Website inquiry', submit: 'Send message' })}</div>
 </div></section>

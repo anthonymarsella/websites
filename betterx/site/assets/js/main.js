@@ -82,15 +82,6 @@
     if (reduce) st.classList.add('is-paused');
   });
 
-  /* spotlight: active callout drives hotspot */
-  d.querySelectorAll('[data-spot]').forEach((sp) => {
-    const items = [...sp.querySelectorAll('.callout')], dots = [...sp.querySelectorAll('.hotspot')];
-    const act = (k) => { items.forEach((c, j) => c.classList.toggle('is-active', j === k)); dots.forEach((h, j) => h.classList.toggle('is-active', j === k)); };
-    act(0);
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) act(items.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
-    items.forEach((c) => io.observe(c));
-  });
-
   /* lite YouTube embeds */
   const yt = (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
   d.querySelectorAll('.lite[data-yt]').forEach((b) => {

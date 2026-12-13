@@ -65,10 +65,10 @@ export const stepArt = {
     <path d="M150 132q14-22 22-26" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M262 128q-14-10-26-8" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
   </svg>`,
 
-  fill: (id = 's2') => `<svg viewBox="0 0 400 300" role="img" aria-label="Illustration: a BetteRx cartridge being filled and clipped into the AutoCompounder">${defs(id)}${platform(id)}
-    <!-- machine side cartridge bay (three ports) -->
+  fill: (id = 's2') => `<svg viewBox="0 0 400 300" role="img" aria-label="Illustration: a BetteRx cartridge being filled and loaded into the AutoCompounder">${defs(id)}${platform(id)}
+    <!-- loading port (generic; no product design shown) -->
     <g transform="translate(222 52)"><rect x="0" y="0" width="96" height="132" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="96" y="10" width="14" height="112" rx="5" fill="url(#${id}-side)"/>
-      ${[30, 66, 102].map((y, k) => `<circle cx="48" cy="${y}" r="15" fill="url(#${id}-ink)"/><circle cx="48" cy="${y}" r="9" fill="#334155"/><circle cx="48" cy="${y}" r="4" fill="${k === 0 ? '#14B8A6' : '#64748B'}"/>`).join('')}
+      <rect x="32" y="26" width="32" height="66" rx="10" fill="url(#${id}-ink)"/><rect x="41" y="36" width="14" height="46" rx="5" fill="#334155"/><circle cx="48" cy="110" r="4.5" fill="#14B8A6"/>
     </g>
     <!-- cartridge (syringe) moving in -->
     <g transform="translate(112 38) rotate(-18 30 70)">
@@ -104,3 +104,53 @@ export const usMap = () => `<svg viewBox="0 0 975 610" role="img" aria-labelledb
   <path class="nation" d="${map.nation}"/><path class="states" d="${map.states}"/>
   ${map.dots.map(([x, y], k) => `<circle class="ring" cx="${x}" cy="${y}" r="6" style="animation-delay:${((k * 0.37) % 3.2).toFixed(2)}s"/><circle class="dot" cx="${x}" cy="${y}" r="4.5"/>`).join('')}
 </svg>`;
+
+/* -------- "Made for one": a field of identical mass-produced doses, one made for a person -------- */
+export const madeForOne = (id = 'm1') => {
+  const HL = [3, 4];
+  let caps = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    const x = 40 + c * 76, y = 50 + r * 56;
+    if (r === HL[0] && c === HL[1]) continue;
+    caps += `<g class="one__cap" style="--d:${((r * 6 + c) * 0.045).toFixed(2)}s"><rect x="${x}" y="${y}" width="46" height="20" rx="10" fill="#E2E8F0"/><path d="M${x + 23} ${y}h13a10 10 0 0 1 0 20h-13Z" fill="#CBD5E1"/></g>`;
+  }
+  const x = 40 + HL[1] * 76 + 3, y = 50 + HL[0] * 56;
+  return `<svg viewBox="0 0 520 420" role="img" aria-labelledby="${id}-t"><title id="${id}-t">A grid of identical mass-produced capsules, with one different capsule highlighted: a dose made for one person</title>
+  <defs><linearGradient id="${id}-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><linearGradient id="${id}-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
+  <filter id="${id}-g" x="-60%" y="-120%" width="220%" height="340%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#2563EB" flood-opacity=".35"/></filter></defs>
+  ${caps}
+  <circle class="one__ring" cx="${x + 20}" cy="${y + 10}" r="34" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <g filter="url(#${id}-g)"><rect x="${x}" y="${y}" width="40" height="20" rx="10" fill="url(#${id}-a)"/><path d="M${x + 20} ${y}h10a10 10 0 0 1 0 20h-10Z" fill="url(#${id}-b)"/></g>
+</svg>`;
+};
+
+/* -------- Next-generation AutoCompounder: abstract blueprint, deliberately not a product render -------- */
+export const nextGen = (id = 'n1') => {
+  const L = '#93B4FF';
+  const e = (a, b, o = '.6', dash = '5 6') => `<path d="M${a}L${b}" stroke="${L}" stroke-opacity="${o}" stroke-width="1.4" stroke-dasharray="${dash}" fill="none"/>`;
+  const T0 = '280 112', T1 = '404 172', T2 = '280 232', T3 = '156 172', B0 = '280 242', B1 = '404 302', B2 = '280 362', B3 = '156 302';
+  const br = (x, y, sx, sy) => `<path d="M${x} ${y + 18 * sy}V${y}H${x + 18 * sx}" stroke="${L}" stroke-opacity=".5" stroke-width="1.4" fill="none"/>`;
+  return `<svg viewBox="0 0 560 420" role="img" aria-labelledby="${id}-t"><title id="${id}-t">Blueprint-style illustration of the next-generation AutoCompounder, shown as an outline because it is still in development</title>
+  <defs><pattern id="${id}-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="${L}" stroke-opacity=".07"/></pattern>
+  <pattern id="${id}-G" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="${L}" stroke-opacity=".12"/></pattern>
+  <radialGradient id="${id}-c"><stop offset="0" stop-color="#5EEAD4"/><stop offset=".55" stop-color="#14B8A6" stop-opacity=".55"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L}" stop-opacity=".10"/><stop offset="1" stop-color="${L}" stop-opacity="0"/></linearGradient></defs>
+  <rect width="560" height="420" fill="url(#${id}-g)"/><rect width="560" height="420" fill="url(#${id}-G)"/>
+  <path d="M${T0}L${T1}L${T2}L${T3}Z" fill="url(#${id}-f)"/>
+  ${e(T0, B0, '.25', '2 6')}${e(B3, B0, '.25', '2 6')}${e(B1, B0, '.25', '2 6')}
+  ${e(T0, T1)}${e(T1, T2)}${e(T2, T3)}${e(T3, T0)}${e(T3, B3)}${e(T2, B2)}${e(T1, B1)}${e(B3, B2)}${e(B2, B1)}
+  <path d="M280 62V150" stroke="${L}" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="2 5"/>
+  <circle cx="280" cy="62" r="7" fill="none" stroke="${L}" stroke-opacity=".7" stroke-width="1.4"/><path d="M268 62h24M280 50v24" stroke="${L}" stroke-opacity=".7" stroke-width="1.2"/>
+  <circle cx="280" cy="236" r="46" fill="url(#${id}-c)" opacity=".55"/>
+  <circle class="ng__ping" cx="280" cy="236" r="12" fill="none" stroke="#5EEAD4" stroke-width="1.5"/>
+  <circle cx="280" cy="236" r="7" fill="#5EEAD4"/>
+  <path d="M432 172v130M426 172h12M426 302h12" stroke="${L}" stroke-opacity=".55" stroke-width="1.2"/>
+  <text x="446" y="241" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="${L}" fill-opacity=".8">≈ 2 ft</text>
+  ${br(16, 16, 1, 1)}${br(544, 16, -1, 1)}${br(16, 404, 1, -1)}${br(544, 404, -1, -1)}
+  <text x="34" y="44" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.5" fill="${L}">NEXT-GEN AUTOCOMPOUNDER</text>
+  <text x="34" y="62" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="1.2" fill="#8391A9">BETTERX · REV —</text>
+  <circle class="ng__blink" cx="40" cy="383" r="4" fill="#5EEAD4"/>
+  <text x="52" y="387" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.5" fill="#5EEAD4">IN DEVELOPMENT</text>
+  <text x="526" y="387" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="1.2" fill="#8391A9">DETAILS UNDER WRAPS</text>
+</svg>`;
+};

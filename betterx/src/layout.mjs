@@ -19,12 +19,12 @@ export const SITE = {
 export const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('250B Centerville Rd, Warwick, RI 02886');
 
 const NAV = [
-  ['Product', '/product'],
-  ['How it works', '/#how-it-works'],
-  ['Safety & compliance', '/safety'],
-  ['Company', '/company'],
-  ['Press', '/press-and-blogs'],
+  ['Our story', '/company'],
+  ['For patients', '/patients'],
+  ['For pharmacies', '/product'],
+  ['Safety', '/safety'],
   ['Investors', '/investors'],
+  ['Press', '/press-and-blogs'],
 ];
 
 const orgSchema = {
@@ -36,7 +36,7 @@ const orgSchema = {
   logo: SITE.url + '/icon-512.png',
   email: SITE.email,
   telephone: SITE.phone,
-  description: 'BetteRx makes the AutoCompounder, a benchtop automated compounding system that produces personalized oral dosage forms on site for 503A compounding pharmacies.',
+  description: 'BetteRx is advancing personalized medicine, and making compounded medication safer and more accessible, through technology. Formed to acquire the assets of Vitae Industries, BetteRx makes the AutoCompounder, a benchtop automated compounding system for 503A pharmacies.',
   address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.zip, addressCountry: 'US' },
   sameAs: [SITE.linkedin, SITE.x],
   founder: { '@type': 'Person', name: 'Anthony Marsella' },
@@ -82,18 +82,19 @@ ${ld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="announce"><div class="wrap announce__in"><span class="announce__dot" aria-hidden="true"></span><span><strong>Under construction.</strong> We’re building the next-generation AutoCompounder.</span><a href="/company#next">See where we’re going ${icon.arrow}</a></div></div>
 <header class="hdr${solidHeader ? ' hdr--solid' : ''}">
   <div class="wrap hdr__in">
     <a class="hdr__logo" href="/" aria-label="BetteRx home"><img src="/assets/img/brand/betterx-outline.svg" alt="BetteRx" width="117" height="42"></a>
     <nav class="nav" aria-label="Primary">${NAV.map(([t, h]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</nav>
-    <a class="btn btn--primary btn--sm hdr__cta" href="/contact?interest=Demo">Book a demo</a>
+    <a class="btn btn--primary btn--sm hdr__cta" href="/contact">Get in touch</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 <nav id="mnav" class="mnav" aria-label="Mobile">
   ${NAV.map(([t, h]) => `<a href="${h}"${cur(h)}>${t}${icon.arrow}</a>`).join('')}
   <a href="/learn"${cur('/learn')}>Knowledge base${icon.arrow}</a>
-  <a class="btn btn--primary btn--lg" href="/contact?interest=Demo">Book a demo</a>
+  <a class="btn btn--primary btn--lg" href="/contact">Get in touch</a>
 </nav>
 <main id="main">
 ${body}
@@ -107,7 +108,7 @@ ${body}
     <div class="ftr__grid">
       <div class="ftr__brand">
         <img src="/assets/img/brand/betterx-outline-white.svg" alt="BetteRx" width="122" height="44" loading="lazy">
-        <p>Making personalized medication safer, more effective, and as scalable and accessible as generic drugs.</p>
+        <p>Advancing personalized medicine, and making compounded medication safer and more accessible, through technology.</p>
         <div class="ftr__contact">
           <a href="mailto:${SITE.email}">${SITE.email}</a>
           <a href="tel:${SITE.tel}">${SITE.phone}</a>
@@ -118,9 +119,9 @@ ${body}
           <a href="${SITE.x}" rel="noopener" aria-label="BetteRx on X">${icon.x}</a>
         </div>
       </div>
-      <div><h2>Product</h2><ul><li><a href="/product">AutoCompounder</a></li><li><a href="/#how-it-works">How it works</a></li><li><a href="/product#specs">Specifications</a></li><li><a href="/product#faq">FAQ</a></li><li><a href="/contact?interest=Demo">Book a demo</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/company">About</a></li><li><a href="/company#team">Team</a></li><li><a href="/investors">Investors</a></li><li><a href="/press-and-blogs">Press</a></li><li><a href="/contact">Contact</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="/learn">Knowledge base</a></li><li><a href="/safety">Safety &amp; compliance</a></li><li><a href="https://dscsagovernance.org/" rel="noopener">PDG</a></li><li><a href="/contact?interest=Beta%20program">Beta program</a></li></ul></div>
+      <div><h2>Explore</h2><ul><li><a href="/patients">For patients</a></li><li><a href="/product">For pharmacies</a></li><li><a href="/#how-it-works">How it works</a></li><li><a href="/product#specs">Specifications</a></li><li><a href="/product#faq">FAQ</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/company">Our story</a></li><li><a href="/company#next">What’s next</a></li><li><a href="/company#team">Team</a></li><li><a href="/investors">Investors</a></li><li><a href="/press-and-blogs">Press</a></li><li><a href="/contact">Contact</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="/learn">Knowledge base</a></li><li><a href="/safety">Safety &amp; compliance</a></li><li><a href="https://dscsagovernance.org/" rel="noopener">PDG</a></li><li><a href="/contact?interest=Beta%20program">Beta program</a></li><li><a href="/contact?interest=Demo">Book a demo</a></li></ul></div>
       <div><h2>Legal</h2><ul><li><a href="/privacy-policy">Privacy policy</a></li><li><a href="/terms-and-condition">Terms &amp; conditions</a></li></ul></div>
     </div>
     <div class="ftr__bar"><span>© ${year} ${SITE.legal}</span><span>Formerly Vitae Industries · Warwick, Rhode Island</span></div>
